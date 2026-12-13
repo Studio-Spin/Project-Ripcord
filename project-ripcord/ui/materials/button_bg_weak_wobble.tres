@@ -5,5 +5,5 @@
 [resource]
 shader = ExtResource("1_qqq64")
 shader_parameter/fps = 4.0
-shader_parameter/shimmer_strength = 4.5600000000000005
+shader_parameter/shimmer_strength = 4.095
 shader_parameter/frame_count = 4

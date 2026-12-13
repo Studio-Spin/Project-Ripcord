@@ -4,6 +4,8 @@
 [ext_resource type="Material" uid="uid://bqauvohp21i67" path="res://ui/materials/button_bg_weak_wobble.tres" id="2_3ndnk"]
 [ext_resource type="Shader" uid="uid://dnghn01p6vrcb" path="res://ui/shaders/polygon-wobble.gdshader" id="3_3ndnk"]
 [ext_resource type="Script" uid="uid://by02cxs0hb7q2" path="res://ui/scripts/button-background-fill-color.gd" id="3_ru75k"]
+[ext_resource type="Script" uid="uid://b56u3hwycae7t" path="res://ui/scripts/game-button-sub-label.gd" id="5_ucone"]
+[ext_resource type="Script" uid="uid://ccl8isy0dgdmx" path="res://ui/scripts/game-button-background-controller.gd" id="6_kdy88"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tgiet"]
 shader = ExtResource("3_3ndnk")
@@ -16,13 +18,22 @@ offset_right = 223.0
 offset_bottom = 73.0
 theme = ExtResource("1_gg7d3")
 
-[node name="Background" type="Polygon2D" parent="." unique_id=1260025729]
+[node name="BackgroundAnimationController" type="Control" parent="." unique_id=1408221612]
+anchors_preset = 0
+offset_left = -7.0
+offset_right = 213.0
+offset_bottom = 73.0
+offset_transform_enabled = true
+mouse_filter = 2
+script = ExtResource("6_kdy88")
+
+[node name="Background" type="Polygon2D" parent="BackgroundAnimationController" unique_id=1260025729]
 z_index = -1
 material = ExtResource("2_3ndnk")
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(4, 23, 143, 2, 215, 20, 193, 69, 46, 71)
 
-[node name="Foreground" type="Polygon2D" parent="." unique_id=1057336390]
+[node name="Foreground" type="Polygon2D" parent="BackgroundAnimationController" unique_id=1057336390]
 z_index = -1
 material = ExtResource("2_3ndnk")
 polygon = PackedVector2Array(14, 28, 143, 8, 202, 22, 186, 60, 50, 63)
@@ -38,10 +49,20 @@ offset_top = 17.999998
 offset_right = 174.0
 offset_bottom = 76.0
 rotation = -0.13962634
+offset_transform_enabled = true
 theme = ExtResource("1_gg7d3")
 text = "QUIT"
+script = ExtResource("5_ucone")
+animation_time = 0.1
+normal = 0.0
+hover = -0.03490658503988659
+hover_scale_multiplier = 1.1
 
-[connection signal="button_down" from="." to="Foreground" method="mouse_pressed"]
-[connection signal="button_up" from="." to="Foreground" method="mouse_release"]
-[connection signal="mouse_entered" from="." to="Foreground" method="mouse_over"]
-[connection signal="mouse_exited" from="." to="Foreground" method="mouse_out"]
+[connection signal="button_down" from="." to="BackgroundAnimationController/Foreground" method="mouse_pressed"]
+[connection signal="button_up" from="." to="BackgroundAnimationController/Foreground" method="mouse_release"]
+[connection signal="mouse_entered" from="." to="BackgroundAnimationController" method="mouse_over"]
+[connection signal="mouse_entered" from="." to="BackgroundAnimationController/Foreground" method="mouse_over"]
+[connection signal="mouse_entered" from="." to="Label" method="mouse_over"]
+[connection signal="mouse_exited" from="." to="BackgroundAnimationController" method="mouse_out"]
+[connection signal="mouse_exited" from="." to="BackgroundAnimationController/Foreground" method="mouse_out"]
+[connection signal="mouse_exited" from="." to="Label" method="mouse_out"]

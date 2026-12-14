@@ -30,7 +30,7 @@ script = ExtResource("6_kdy88")
 [node name="Background" type="Polygon2D" parent="BackgroundAnimationController" unique_id=1260025729]
 z_index = -1
 material = ExtResource("2_3ndnk")
-color = Color(0, 0, 0, 1)
+color = Color(0, 0.003921569, 0.019607844, 1)
 polygon = PackedVector2Array(4, 23, 143, 2, 215, 20, 193, 69, 46, 71)
 
 [node name="Foreground" type="Polygon2D" parent="BackgroundAnimationController" unique_id=1057336390]
@@ -38,6 +38,7 @@ z_index = -1
 material = ExtResource("2_3ndnk")
 polygon = PackedVector2Array(14, 28, 143, 8, 202, 22, 186, 60, 50, 63)
 script = ExtResource("3_ru75k")
+normal = Color(1, 0.99215686, 0.91764706, 1)
 hover = Color(0.8636979, 0.6556468, 1, 1)
 pressed = Color(0.9673936, 0.50547665, 0.49861497, 1)
 

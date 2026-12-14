@@ -9,8 +9,8 @@ float over_under_function(vec2 uv)
 {
 	//from desmos
 	//f\left(x\right)\ =\ 0.2\cdot\sin\left(2\pi\ \cdot x\right)\ +\ 0.2\cdot\sin\left(x\ +\ 2.3\right)\ -\ 0.1\cdot\sin\left(2\pi\cdot x\ -\ 21\right)
-	
-	float y = 0.1 * sin(3. * PI * uv.x) + 0.2 * sin(0.5* uv.x + 2.3) - 0.1 * sin(PI * uv.x - 21.);
+	float x = uv.x;
+	float y = 0.1 * sin(3. * PI * x) + 0.2 * sin(0.5* x + 2.3) - 0.1 * sin(PI * x - 21.);
 	
 	float proper_period_sin = sin(PI * uv.x);
 	float diff = uv.y - y;

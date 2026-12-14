@@ -7,7 +7,7 @@
 shader = ExtResource("1_1t8nw")
 shader_parameter/left_color = Color(0, 0, 0, 1)
 shader_parameter/right_color = Color(0.90925527, 0, 0.13408726, 1)
-shader_parameter/center_offset = Vector2(0, 0.13)
+shader_parameter/center_offset = Vector2(0, 0.08)
 shader_parameter/rotation_radians = 1.1999997980881498
 
 [node name="StartMenu" type="Node3D" unique_id=1380471774]

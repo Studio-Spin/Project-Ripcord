@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cleey17b4eam5"]
+
+[ext_resource type="Material" uid="uid://bqauvohp21i67" path="res://ui/materials/button_bg_weak_wobble.tres" id="1_ydtkx"]
+
+[node name="UiPlayground" type="Control" unique_id=1223136638]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=16725791]
+material = ExtResource("1_ydtkx")
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(162, 57, 350, 29, 404, 86, 334, 145, 186, 143)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=683111440]
+material = ExtResource("1_ydtkx")
+polygon = PackedVector2Array(167, 62, 348, 34, 395, 86, 328, 140, 188, 136)

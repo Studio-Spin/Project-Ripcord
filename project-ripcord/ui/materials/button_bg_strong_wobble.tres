@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bqtb33crne8ll"]
+
+[ext_resource type="Shader" uid="uid://dnghn01p6vrcb" path="res://ui/shaders/polygon-wobble.gdshader" id="1_jblnc"]
+
+[resource]
+shader = ExtResource("1_jblnc")
+shader_parameter/fps = 4.0
+shader_parameter/shimmer_strength = 7.715
+shader_parameter/frame_count = 4

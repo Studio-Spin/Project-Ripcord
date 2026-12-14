@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bu03h5mutsod7"]
+
+[ext_resource type="Shader" uid="uid://bh6tyveorcw3l" path="res://ui/shaders/start-menu-background.gdshader" id="1_1t8nw"]
+[ext_resource type="PackedScene" uid="uid://chdmf15g4q323" path="res://components/ui/game_button.tscn" id="1_3kg5v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3kg5v"]
+shader = ExtResource("1_1t8nw")
+shader_parameter/left_color = Color(0, 0, 0, 1)
+shader_parameter/right_color = Color(0.90925527, 0, 0.13408726, 1)
+shader_parameter/rotation_radians = -0.11000017263073003
+
+[node name="StartMenu" type="Node3D" unique_id=1380471774]
+
+[node name="StartMenuUI" type="CanvasLayer" parent="." unique_id=687438467]
+
+[node name="Background" type="ColorRect" parent="StartMenuUI" unique_id=1305323919]
+z_index = -2
+material = SubResource("ShaderMaterial_3kg5v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47204053, 0.1512784, 0.70342773, 1)
+
+[node name="START" parent="StartMenuUI" unique_id=1394418805 instance=ExtResource("1_3kg5v")]
+offset_left = 850.0
+offset_top = 352.0
+offset_right = 1073.0
+offset_bottom = 425.0
+
+[node name="BackgroundAnimationController" parent="StartMenuUI/START" index="0" unique_id=1408221612]
+offset_left = 17.0
+offset_top = -4.0
+offset_right = 237.0
+offset_bottom = 69.0
+
+[node name="Background" parent="StartMenuUI/START/BackgroundAnimationController" index="0" unique_id=1260025729]
+polygon = PackedVector2Array(-43, 43, 25, 16, 149, -10, 173, 53, 98, 72, 32, 69)
+
+[node name="Foreground" parent="StartMenuUI/START/BackgroundAnimationController" index="1" unique_id=1057336390]
+polygon = PackedVector2Array(-26, 45, 28, 21, 147, -5, 166, 47, 97, 65, 36, 64)
+
+[node name="Label" parent="StartMenuUI/START" index="1" unique_id=1426409940]
+offset_left = 31.0
+offset_top = 14.0
+offset_right = 165.0
+offset_bottom = 72.0
+text = "START"
+
+[node name="OPTIONS" parent="StartMenuUI" unique_id=1596542226 instance=ExtResource("1_3kg5v")]
+offset_left = 850.0
+offset_top = 432.0
+offset_right = 1073.0
+offset_bottom = 505.0
+
+[node name="Background" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" parent_id_path=PackedInt32Array(1596542226, 1408221612) index="0" unique_id=1260025729]
+polygon = PackedVector2Array(4, 23, 142, -4, 251, -6, 244, 24, 257, 50, 202, 52, 112, 71, 46, 61)
+
+[node name="Foreground" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" parent_id_path=PackedInt32Array(1596542226, 1408221612) index="1" unique_id=1057336390]
+polygon = PackedVector2Array(13, 27, 146, 1, 245, 0, 241, 25, 250, 46, 200, 48, 113, 66, 48, 57)
+
+[node name="Label" parent="StartMenuUI/OPTIONS" index="1" unique_id=1426409940]
+offset_left = 33.0
+offset_right = 167.0
+text = "OPTIONS"
+
+[node name="QUIT" parent="StartMenuUI" unique_id=1566321084 instance=ExtResource("1_3kg5v")]
+offset_left = 850.0
+offset_top = 512.0
+offset_right = 1073.0
+offset_bottom = 585.0
+
+[node name="Background" parent="StartMenuUI/QUIT/BackgroundAnimationController" parent_id_path=PackedInt32Array(1566321084, 1408221612) index="0" unique_id=1260025729]
+polygon = PackedVector2Array(4, 23, 149, 4, 183, 19, 162, 55, 29, 68)
+
+[node name="Foreground" parent="StartMenuUI/QUIT/BackgroundAnimationController" parent_id_path=PackedInt32Array(1566321084, 1408221612) index="1" unique_id=1057336390]
+polygon = PackedVector2Array(14, 28, 143, 8, 176, 21, 155, 51, 32, 63)
+
+[node name="Label" parent="StartMenuUI/QUIT" index="1" unique_id=1426409940]
+offset_left = 33.0
+offset_right = 167.0
+
+[editable path="StartMenuUI/START"]
+[editable path="StartMenuUI/OPTIONS"]
+[editable path="StartMenuUI/QUIT"]

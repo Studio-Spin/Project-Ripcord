@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://scn24h63df77"]
+
+[ext_resource type="Shader" uid="uid://bh6tyveorcw3l" path="res://ui/shaders/start-menu-background.gdshader" id="1_rlstu"]
+
+[resource]
+shader = ExtResource("1_rlstu")
+shader_parameter/left_color = Color(0, 0.003921569, 0.019607844, 1)
+shader_parameter/right_color = Color(1, 0.25490198, 0.25490198, 1)
+shader_parameter/center_offset = Vector2(0, -0.11)
+shader_parameter/rotation_radians = 1.1999997980881498
+shader_parameter/period_scale = 2.96
+shader_parameter/amplitude_scale = 1.71

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://grm8n4834p6a"]
+
+[ext_resource type="Shader" uid="uid://wpqepkg3xvju" path="res://ui/shaders/line-shader.gdshader" id="1_8qsf1"]
+
+[resource]
+shader = ExtResource("1_8qsf1")
+shader_parameter/line_color = Color(1, 0.99215686, 0.91764706, 1)
+shader_parameter/left_color = Color(0, 0.003921569, 0.019607844, 1)
+shader_parameter/right_color = Color(1, 0.25490198, 0.25490198, 1)
+shader_parameter/rotation_radians = -0.12000017240720995
+shader_parameter/uv_line_location = 0.13
+shader_parameter/uv_line_width = 0.002
+shader_parameter/fps = 6

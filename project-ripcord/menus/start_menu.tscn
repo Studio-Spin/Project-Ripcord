@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://bu03h5mutsod7"]
 
 [ext_resource type="PackedScene" uid="uid://chdmf15g4q323" path="res://components/ui/game_button.tscn" id="1_3kg5v"]
-[ext_resource type="Material" uid="uid://scn24h63df77" path="res://ui/materials/start_menu_background.tres" id="1_w3tic"]
+[ext_resource type="Material" uid="uid://grm8n4834p6a" path="res://ui/materials/solid-line-material.tres" id="1_hys1b"]
 [ext_resource type="Script" uid="uid://dq7ootftv57sf" path="res://ui/scripts/start-menu-background.gd" id="2_w3tic"]
+[ext_resource type="Material" uid="uid://cbedhj4dmxa14" path="res://ui/materials/start_menu_line_material.tres" id="3_hys1b"]
 
 [node name="StartMenu" type="Node3D" unique_id=1380471774]
 
 [node name="StartMenuUI" type="CanvasLayer" parent="." unique_id=687438467]
 
 [node name="Background" type="ColorRect" parent="StartMenuUI" unique_id=1305323919]
-z_index = -2
-material = ExtResource("1_w3tic")
+z_index = -5
+material = ExtResource("1_hys1b")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,63 +22,129 @@ script = ExtResource("2_w3tic")
 center_offset_start = -1.0
 amplitude_final = 1.71
 
+[node name="Control" type="Control" parent="StartMenuUI" unique_id=83446216]
+visible = false
+z_index = -3
+layout_mode = 3
+anchors_preset = 0
+offset_left = -968.0
+offset_right = -928.0
+offset_bottom = 40.0
+scale = Vector2(2.1432016, 1.0231559)
+
+[node name="Line1" type="ColorRect" parent="StartMenuUI/Control" unique_id=480217312]
+material = ExtResource("3_hys1b")
+layout_mode = 0
+offset_left = 749.0
+offset_top = -61.999992
+offset_right = 769.0
+offset_bottom = 705.0
+rotation = -0.20594884
+color = Color(1, 1, 1, 0.05490196)
+
+[node name="Line2" type="ColorRect" parent="StartMenuUI/Control" unique_id=1647679450]
+material = ExtResource("3_hys1b")
+layout_mode = 0
+offset_left = 709.0
+offset_top = -61.999992
+offset_right = 739.3368
+offset_bottom = 705.0
+rotation = -0.20594884
+color = Color(1, 1, 1, 0.05490196)
+
+[node name="Line3" type="ColorRect" parent="StartMenuUI/Control" unique_id=1057835916]
+material = ExtResource("3_hys1b")
+layout_mode = 0
+offset_left = 776.0
+offset_top = -61.999992
+offset_right = 791.15314
+offset_bottom = 705.0
+rotation = -0.20594884
+color = Color(1, 1, 1, 0.05490196)
+
+[node name="Line4" type="ColorRect" parent="StartMenuUI/Control" unique_id=537454319]
+material = ExtResource("3_hys1b")
+layout_mode = 0
+offset_left = 797.0
+offset_top = -61.999992
+offset_right = 805.40344
+offset_bottom = 705.0
+rotation = -0.20594884
+color = Color(1, 1, 1, 0.05490196)
+
 [node name="START" parent="StartMenuUI" unique_id=1394418805 instance=ExtResource("1_3kg5v")]
-offset_left = 850.0
-offset_top = 352.0
-offset_right = 1073.0
-offset_bottom = 425.0
+offset_left = 826.0
+offset_top = 312.00003
+offset_right = 1049.0
+offset_bottom = 385.00003
 
 [node name="BackgroundAnimationController" parent="StartMenuUI/START" index="0" unique_id=1408221612]
-offset_left = 17.0
-offset_top = -4.0
-offset_right = 237.0
-offset_bottom = 69.0
+offset_left = 41.0
+offset_top = 4.0
+offset_right = 261.0
+offset_bottom = 77.0
 
 [node name="Background" parent="StartMenuUI/START/BackgroundAnimationController" index="0" unique_id=1260025729]
-polygon = PackedVector2Array(-43, 43, 25, 16, 149, -10, 173, 53, 98, 72, 32, 69)
+polygon = PackedVector2Array(-97.93435, 44.190773, 2.454689, 4.3304214, 185.51706, -34.053623, 220.94846, 58.953865, 110.22527, 87.003746, 12.788853, 82.574814)
 
 [node name="Foreground" parent="StartMenuUI/START/BackgroundAnimationController" index="1" unique_id=1057336390]
-polygon = PackedVector2Array(-26, 45, 28, 21, 147, -5, 166, 47, 97, 65, 36, 64)
+polygon = PackedVector2Array(-78, 45.99997, 6.813408, 12.601028, 179.83923, -25.202934, 207.46521, 50.40499, 107.1393, 76.576965, 18.445393, 75.12297)
 
 [node name="Label" parent="StartMenuUI/START" index="1" unique_id=1426409940]
-offset_left = 31.0
-offset_top = 14.0
-offset_right = 165.0
-offset_bottom = 72.0
+offset_left = 63.0
+offset_top = 22.0
+offset_right = 197.0
+offset_bottom = 80.0
 text = "START"
 
 [node name="OPTIONS" parent="StartMenuUI" unique_id=1596542226 instance=ExtResource("1_3kg5v")]
-offset_left = 850.0
-offset_top = 432.0
-offset_right = 1073.0
-offset_bottom = 505.0
+offset_left = 802.0
+offset_top = 424.0
+offset_right = 1119.0
+offset_bottom = 497.0
 
-[node name="Background" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" parent_id_path=PackedInt32Array(1596542226, 1408221612) index="0" unique_id=1260025729]
-polygon = PackedVector2Array(4, 23, 142, -4, 251, -6, 244, 24, 257, 50, 202, 52, 112, 71, 46, 61)
+[node name="BackgroundAnimationController" parent="StartMenuUI/OPTIONS" index="0" unique_id=1408221612]
+offset_left = 33.0
+offset_top = 8.0
+offset_right = 253.0
+offset_bottom = 81.0
 
-[node name="Foreground" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" parent_id_path=PackedInt32Array(1596542226, 1408221612) index="1" unique_id=1057336390]
-polygon = PackedVector2Array(13, 27, 146, 1, 245, 0, 241, 25, 250, 46, 200, 48, 113, 66, 48, 57)
+[node name="Background" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" index="0" unique_id=1260025729]
+polygon = PackedVector2Array(-59.71466, 18.47865, 135.65971, -19.746773, 289.97717, -22.578285, 280.06686, 19.894405, 298.47168, 56.70407, 220.6051, 59.535583, 93.18703, 86.43495, -0.25289917, 72.27739)
+
+[node name="Foreground" parent="StartMenuUI/OPTIONS/BackgroundAnimationController" index="1" unique_id=1057336390]
+polygon = PackedVector2Array(-41.987885, 24.422443, 141.79953, -11.505924, 278.6037, -12.887783, 273.07626, 21.658722, 285.513, 50.677788, 216.41998, 53.44151, 96.19815, 78.314995, 6.377228, 65.87825)
 
 [node name="Label" parent="StartMenuUI/OPTIONS" index="1" unique_id=1426409940]
-offset_left = 33.0
-offset_right = 167.0
+offset_left = 73.0
+offset_top = 25.999992
+offset_right = 265.0
+offset_bottom = 83.99999
 text = "OPTIONS"
 
 [node name="QUIT" parent="StartMenuUI" unique_id=1566321084 instance=ExtResource("1_3kg5v")]
-offset_left = 850.0
-offset_top = 512.0
+offset_left = 850.00006
+offset_top = 519.0
 offset_right = 1073.0
-offset_bottom = 585.0
+offset_bottom = 611.0
 
-[node name="Background" parent="StartMenuUI/QUIT/BackgroundAnimationController" parent_id_path=PackedInt32Array(1566321084, 1408221612) index="0" unique_id=1260025729]
-polygon = PackedVector2Array(4, 23, 149, 4, 183, 19, 162, 55, 29, 68)
+[node name="BackgroundAnimationController" parent="StartMenuUI/QUIT" index="0" unique_id=1408221612]
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 245.0
+offset_bottom = 81.0
 
-[node name="Foreground" parent="StartMenuUI/QUIT/BackgroundAnimationController" parent_id_path=PackedInt32Array(1566321084, 1408221612) index="1" unique_id=1057336390]
-polygon = PackedVector2Array(14, 28, 143, 8, 176, 21, 155, 51, 32, 63)
+[node name="Background" parent="StartMenuUI/QUIT/BackgroundAnimationController" index="0" unique_id=1260025729]
+polygon = PackedVector2Array(-61.966667, 15.973965, 177.36436, -15.38665, 233.48337, 9.371731, 198.82162, 68.79185, -20.702698, 90.24911)
+
+[node name="Foreground" parent="StartMenuUI/QUIT/BackgroundAnimationController" index="1" unique_id=1057336390]
+polygon = PackedVector2Array(-43.46776, 24.041111, 167.9027, -8.729504, 221.9742, 12.571396, 187.56506, 61.727314, -13.974197, 81.38968)
 
 [node name="Label" parent="StartMenuUI/QUIT" index="1" unique_id=1426409940]
-offset_left = 33.0
-offset_right = 167.0
+offset_left = 57.0
+offset_top = 28.999992
+offset_right = 191.0
+offset_bottom = 86.99999
 
 [editable path="StartMenuUI/START"]
 [editable path="StartMenuUI/OPTIONS"]

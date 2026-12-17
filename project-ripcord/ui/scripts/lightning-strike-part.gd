@@ -15,10 +15,12 @@ extends Polygon2D
 func validate_saved_geometry_not_empty():
 	if (saved_geometry == null):
 		saved_geometry = [[]];
+
 func append_current_geometry():
 	validate_saved_geometry_not_empty()
 	print('hi')
 	saved_geometry.push_back(polygon);
+	current_index = saved_geometry.size() - 1;
 	notify_property_list_changed()
 	
 	pass;
@@ -36,6 +38,7 @@ func _validate_property(property: Dictionary) -> void:
 
 func _ready() -> void:
 	if (Engine.is_editor_hint()):
+		
 		return;
 	polygon = saved_geometry[0];
 	var t := create_tween()

@@ -32,17 +32,23 @@ mat2 rotate2d(float _angle){
 }
 float is_on_edge_of_diamond(vec2 _uv)
 {
-	float og_x = _uv.x;
+	vec2 og_uv = _uv;
+	mat2 rot = rotate2d(scroll_rotation_radians);
+	_uv *= rotate2d(scroll_rotation_radians);
+	//_uv += TIME * square_scroll_direction_speed;
 	vec2 square = vec2(square_size * square_ratio.x / square_ratio.y, square_size);
 	
+	vec2 uv_offset = vec2(0.005 * cos(og_uv.y + TIME), 0.02* sin(og_uv.x * 16. + TIME));
+	_uv += uv_offset;
 	//_uv.y += sin(_uv.x * 2. + TIME * 0.02);
 	_uv = fract((_uv) / square);
-	_uv *= rotate2d(scroll_rotation_radians);
-	_uv.y += 0.1* sin(og_x * 16. + TIME);
-	//_uv += TIME*square_scroll_direction_speed;
-	_uv = _uv - vec2(0.5);
 	
-	float threshold = _uv.x * _uv.x + _uv.y * _uv.y;
+	//_uv += TIME*square_scroll_direction_speed;
+	vec2 unrotated_uv = _uv * rotate2d(-scroll_rotation_radians);
+	_uv = abs(unrotated_uv - vec2(0.5));
+	//_uv *= rotate2d(-scroll_rotation_radians);
+	//float threshold = _uv.x * _uv.x + _uv.y * _uv.y;
+	float threshold = _uv.x + _uv.y;
 	//return threshold;
 	return step(threshold, square_inner_threshold);
 	
